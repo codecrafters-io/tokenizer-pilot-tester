@@ -1,0 +1,18 @@
+Debug = true
+
+[33m[tester::#VG4] [0m[94mRunning tests for Stage #VG4 (vg4)[0m
+[33m[tester::#VG4] [0m[94mWriting dune_test.tiktoken: all 256 single bytes (ranks 0-255, shuffled) and these 4 tokens:[0m
+[33m[tester::#VG4] [0m[94m  d2w= 256  # b"wl"[0m
+[33m[tester::#VG4] [0m[94m  dHc= 257  # b"tw"[0m
+[33m[tester::#VG4] [0m[94m  c3M= 258  # b"ss"[0m
+[33m[tester::#VG4] [0m[94m  cnVuZ3g= 259  # b"rungx"[0m
+[33m[tester::#VG4] [0m[94mTest case 1: the pair with the lowest rank merges first[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh dune_test _encode_single_piece twl[0m
+[33m[your_program] [0m[0m69 256[0m
+[33m[tester::#VG4] [0m[92m✓ 69 256 (b"t" b"wl")[0m
+[33m[tester::#VG4] [0m[94mTest case 2: ties go to the leftmost pair[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh dune_test _encode_single_piece sss[0m
+[33m[your_program] [0m[0m143 258[0m
+[33m[tester::#VG4] [0m[91mExpected ids "258 143", got "143 258".[0m
+[33m[tester::#VG4] [0m[91mFirst difference at position 1: expected 258 (b"ss"), got 143 (b"s")[0m
+[33m[tester::#VG4] [0m[91mTest failed[0m

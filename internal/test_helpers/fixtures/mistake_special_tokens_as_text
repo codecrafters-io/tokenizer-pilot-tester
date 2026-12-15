@@ -1,0 +1,10 @@
+Debug = true
+
+[33m[tester::#CU2] [0m[94mRunning tests for Stage #CU2 (cu2)[0m
+[33m[tester::#CU2] [0m[94mWriting cl100k_base.tiktoken (the real file, 100256 tokens)[0m
+[33m[tester::#CU2] [0m[94mTest case 1: text ending in <|endoftext|>[0m
+[33m[tester::#CU2] [0m[94m$ ./your_program.sh cl100k_base encode 'hello <|endoftext|>' --allowed_special=all[0m
+[33m[your_program] [0m[0m15339 83739 8862 728 428 91 29[0m
+[33m[tester::#CU2] [0m[91mExpected ids "15339 220 100257", got "15339 83739 8862 728 428 91 29".[0m
+[33m[tester::#CU2] [0m[91mFirst difference at position 2: expected 220 (b" "), got 83739 (b" <|")[0m
+[33m[tester::#CU2] [0m[91mTest failed[0m

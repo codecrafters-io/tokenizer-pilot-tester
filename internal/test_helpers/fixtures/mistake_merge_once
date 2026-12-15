@@ -1,0 +1,48 @@
+Debug = true
+
+[33m[tester::#VG4] [0m[94mRunning tests for Stage #VG4 (vg4)[0m
+[33m[tester::#VG4] [0m[94mWriting dune_test.tiktoken: all 256 single bytes (ranks 0-255, shuffled) and these 4 tokens:[0m
+[33m[tester::#VG4] [0m[94m  d2w= 256  # b"wl"[0m
+[33m[tester::#VG4] [0m[94m  dHc= 257  # b"tw"[0m
+[33m[tester::#VG4] [0m[94m  c3M= 258  # b"ss"[0m
+[33m[tester::#VG4] [0m[94m  cnVuZ3g= 259  # b"rungx"[0m
+[33m[tester::#VG4] [0m[94mTest case 1: the pair with the lowest rank merges first[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh dune_test _encode_single_piece twl[0m
+[33m[your_program] [0m[0m69 256[0m
+[33m[tester::#VG4] [0m[92m✓ 69 256 (b"t" b"wl")[0m
+[33m[tester::#VG4] [0m[94mTest case 2: ties go to the leftmost pair[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh dune_test _encode_single_piece sss[0m
+[33m[your_program] [0m[0m258 143[0m
+[33m[tester::#VG4] [0m[92m✓ 258 143 (b"ss" b"s")[0m
+[33m[tester::#VG4] [0m[94mTest case 3: a piece that is itself a token[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh dune_test _encode_single_piece rungx[0m
+[33m[your_program] [0m[0m259[0m
+[33m[tester::#VG4] [0m[92m✓ 259 (b"rungx")[0m
+[33m[tester::#VG4] [0m[94mTest case 4: words against a trained vocabulary[0m
+[33m[tester::#VG4] [0m[94mTraining a vocabulary on: glass lemon comet split river comet lemon glass split split comet split glass comet lemon split lemon glass river comet lemon split glass lemon river lemon glass split split split[0m
+[33m[tester::#VG4] [0m[94mWriting cedar_base_trained.tiktoken: all 256 single bytes (ranks 0-255, shuffled) and these 20 tokens:[0m
+[33m[tester::#VG4] [0m[94m  aXQ= 256  # b"it"[0m
+[33m[tester::#VG4] [0m[94m  bGl0 257  # b"lit"[0m
+[33m[tester::#VG4] [0m[94m  cGxpdA== 258  # b"plit"[0m
+[33m[tester::#VG4] [0m[94m  c3BsaXQ= 259  # b"split"[0m
+[33m[tester::#VG4] [0m[94m  ZW0= 260  # b"em"[0m
+[33m[tester::#VG4] [0m[94m  ZW1v 261  # b"emo"[0m
+[33m[tester::#VG4] [0m[94m  ZW1vbg== 262  # b"emon"[0m
+[33m[tester::#VG4] [0m[94m  bGVtb24= 263  # b"lemon"[0m
+[33m[tester::#VG4] [0m[94m  YXM= 264  # b"as"[0m
+[33m[tester::#VG4] [0m[94m  YXNz 265  # b"ass"[0m
+[33m[tester::#VG4] [0m[94m  Z2w= 266  # b"gl"[0m
+[33m[tester::#VG4] [0m[94m  Z2xhc3M= 267  # b"glass"[0m
+[33m[tester::#VG4] [0m[94m  Y28= 268  # b"co"[0m
+[33m[tester::#VG4] [0m[94m  Y29t 269  # b"com"[0m
+[33m[tester::#VG4] [0m[94m  Y29tZQ== 270  # b"come"[0m
+[33m[tester::#VG4] [0m[94m  Y29tZXQ= 271  # b"comet"[0m
+[33m[tester::#VG4] [0m[94m  ZXI= 272  # b"er"[0m
+[33m[tester::#VG4] [0m[94m  aXY= 273  # b"iv"[0m
+[33m[tester::#VG4] [0m[94m  aXZlcg== 274  # b"iver"[0m
+[33m[tester::#VG4] [0m[94m  cml2ZXI= 275  # b"river"[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh cedar_base_trained _encode_single_piece glasslemon[0m
+[33m[your_program] [0m[0m91 72 95 105 105 72 260 230 199[0m
+[33m[tester::#VG4] [0m[91mExpected ids "267 263", got "91 72 95 105 105 72 260 230 199".[0m
+[33m[tester::#VG4] [0m[91mFirst difference at position 1: expected 267 (b"glass"), got 91 (b"g")[0m
+[33m[tester::#VG4] [0m[91mTest failed[0m

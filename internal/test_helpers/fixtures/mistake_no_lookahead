@@ -1,0 +1,18 @@
+Debug = true
+
+[33m[tester::#YW5] [0m[94mRunning tests for Stage #YW5 (yw5)[0m
+[33m[tester::#YW5] [0m[94mWriting r50k_base.tiktoken (the real file, 50256 tokens)[0m
+[33m[tester::#YW5] [0m[94mTest case 1: two words[0m
+[33m[tester::#YW5] [0m[94m$ ./your_program.sh r50k_base encode_ordinary 'hello world'[0m
+[33m[your_program] [0m[0m31373 995[0m
+[33m[tester::#YW5] [0m[92m✓ 31373 995[0m
+[33m[tester::#YW5] [0m[94mTest case 2: punctuation, contractions and digits[0m
+[33m[tester::#YW5] [0m[94m$ ./your_program.sh r50k_base encode_ordinary $'Music, they\'ll pay 826 window! We\'d\n\nRiver. you\'s window 91 market... She\'d'[0m
+[33m[your_program] [0m[0m22648 11 484 1183 1414 807 2075 4324 0 775 1549 198 198 42204 13 345 338 4324 10495 1910 986 1375 1549[0m
+[33m[tester::#YW5] [0m[92m✓ 22648 11 484 1183 1414 807 2075 4324 0 775 1549 198 198 42204 13 345 338 4324 10495 1910 986 1375 1549[0m
+[33m[tester::#YW5] [0m[94mTest case 3: runs of spaces before words and at the end[0m
+[33m[tester::#YW5] [0m[94m$ ./your_program.sh r50k_base encode_ordinary 'pay    table   market   book   '[0m
+[33m[your_program] [0m[0m15577 220 220 220 220 11487 220 220 220 10728 220 220 220 2070 220 220 220[0m
+[33m[tester::#YW5] [0m[91mExpected ids "15577 220 220 220 3084 220 220 1910 220 220 1492 220 220 220", got "15577 220 220 220 220 11487 220 220 220 10728 220 220 220 2070 220 220 220".[0m
+[33m[tester::#YW5] [0m[91mFirst difference at position 5: expected 3084 (b" table"), got 220 (b" ")[0m
+[33m[tester::#YW5] [0m[91mTest failed[0m

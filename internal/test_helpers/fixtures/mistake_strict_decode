@@ -1,0 +1,21 @@
+Debug = true
+
+[33m[tester::#NT6] [0m[94mRunning tests for Stage #NT6 (nt6)[0m
+[33m[tester::#NT6] [0m[94mWriting amber_test.tiktoken (12 lines):[0m
+[33m[tester::#NT6] [0m[94m  8J8= 0          # b"\xf0\x9f"[0m
+[33m[tester::#NT6] [0m[94m  IGdyZWVu 1      # b" green"[0m
+[33m[tester::#NT6] [0m[94m  5aU= 2          # b"\xe5\xa5"[0m
+[33m[tester::#NT6] [0m[94m  dGlnZXI= 3      # b"tiger"[0m
+[33m[tester::#NT6] [0m[94m  dm9jYWI= 4      # b"vocab"[0m
+[33m[tester::#NT6] [0m[94m  bW9kZWw= 5      # b"model"[0m
+[33m[tester::#NT6] [0m[94m  nw== 6          # b"\x9f"[0m
+[33m[tester::#NT6] [0m[94m  jok= 7          # b"\x8e\x89"[0m
+[33m[tester::#NT6] [0m[94m  IHRleHQ= 8      # b" text"[0m
+[33m[tester::#NT6] [0m[94m  vQ== 9          # b"\xbd"[0m
+[33m[tester::#NT6] [0m[94m  IG9yYml0 10     # b" orbit"[0m
+[33m[tester::#NT6] [0m[94m  ww== 11         # b"\xc3"[0m
+[33m[tester::#NT6] [0m[94mTest case 1: text that ends partway through a 3-byte character[0m
+[33m[tester::#NT6] [0m[94m$ ./your_program.sh amber_test decode 5 1 2[0m
+[33m[your_program] [0m[0mUnicodeDecodeError[0m
+[33m[tester::#NT6] [0m[91mExpected exit code 0, got 1 (your program crashed or reported an error)[0m
+[33m[tester::#NT6] [0m[91mTest failed[0m

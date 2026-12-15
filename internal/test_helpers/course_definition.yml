@@ -1,0 +1,81 @@
+slug: "tokenizer-pilot"
+name: "Build your own Tokenizer"
+short_name: "Tokenizer"
+release_status: "alpha"
+
+description_md: |-
+  Language models don't read text. They read token ids, and a tokenizer turns text into those ids and back. tiktoken is the tokenizer OpenAI's models use. In this challenge, you'll build your own tiktoken that reads real vocabulary files and encodes text to the same ids that GPT-2 and GPT-4 see.
+
+  Along the way, you'll learn about byte-pair encoding, UTF-8, pre-tokenization regexes, special tokens and more.
+
+short_description_md: |-
+  Placeholder: still to be written.
+
+completion_percentage: 5
+
+languages:
+  - slug: "python"
+    release_status: "alpha"
+  - slug: "go"
+    release_status: "alpha"
+
+marketing:
+  difficulty: hard
+  sample_extension_idea_title: "Training"
+  sample_extension_idea_description: "Placeholder: still to be written."
+  frequently_asked_questions:
+    - question_markdown: "What exactly will I build?"
+      answer_markdown: |-
+        Placeholder: still to be written.
+    - question_markdown: "What exactly will I learn?"
+      answer_markdown: |-
+        Placeholder: still to be written.
+    - question_markdown: "Why should I build such a project?"
+      answer_markdown: |-
+        Placeholder: still to be written.
+    - question_markdown: "What are the prerequisites for this challenge?"
+      answer_markdown: |-
+        Placeholder: still to be written.
+  testimonials: []
+
+stages:
+  - slug: "ri8"
+    name: "Load a vocabulary"
+    difficulty: very_easy
+    marketing_md: "Placeholder: still to be written."
+  - slug: "ze2"
+    name: "Decode a single token"
+    difficulty: easy
+    marketing_md: "Placeholder: still to be written."
+  - slug: "mf7"
+    name: "Decode tokens to text"
+    difficulty: easy
+    marketing_md: "Placeholder: still to be written."
+  - slug: "nt6"
+    name: "Decode broken UTF-8"
+    difficulty: medium
+    marketing_md: "Placeholder: still to be written."
+  - slug: "nx5"
+    name: "Encode a single token"
+    difficulty: easy
+    marketing_md: "Placeholder: still to be written."
+  - slug: "vg4"
+    name: "Merge bytes with BPE"
+    difficulty: medium
+    marketing_md: "Placeholder: still to be written."
+  - slug: "yw5"
+    name: "Split text with the GPT-2 pattern"
+    difficulty: medium
+    marketing_md: "Placeholder: still to be written."
+  - slug: "oe1"
+    name: "Split text with the GPT-4 pattern"
+    difficulty: hard
+    marketing_md: "Placeholder: still to be written."
+  - slug: "cu2"
+    name: "Encode special tokens"
+    difficulty: medium
+    marketing_md: "Placeholder: still to be written."
+  - slug: "ez9"
+    name: "Reject disallowed special tokens"
+    difficulty: medium
+    marketing_md: "Placeholder: still to be written."

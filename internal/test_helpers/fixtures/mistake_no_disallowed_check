@@ -1,0 +1,9 @@
+Debug = true
+
+[33m[tester::#EZ9] [0m[94mRunning tests for Stage #EZ9 (ez9)[0m
+[33m[tester::#EZ9] [0m[94mWriting cl100k_base.tiktoken (the real file, 100256 tokens)[0m
+[33m[tester::#EZ9] [0m[94mTest case 1: <|endoftext|> with no flags[0m
+[33m[tester::#EZ9] [0m[94m$ ./your_program.sh cl100k_base encode 'hi <|endoftext|>'[0m
+[33m[your_program] [0m[0m6151 83739 8862 728 428 91 29[0m
+[33m[tester::#EZ9] [0m[91mExpected a non-zero exit code because <|endoftext|> isn't allowed, got 0 (stdout: "6151 83739 8862 728 428 91 29\n")[0m
+[33m[tester::#EZ9] [0m[91mTest failed[0m

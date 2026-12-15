@@ -1,0 +1,256 @@
+Debug = true
+
+[33m[tester::#EZ9] [0m[94mRunning tests for Stage #EZ9 (ez9)[0m
+[33m[tester::#EZ9] [0m[94mWriting cl100k_base.tiktoken (the real file, 100256 tokens)[0m
+[33m[tester::#EZ9] [0m[94mTest case 1: <|endoftext|> with no flags[0m
+[33m[tester::#EZ9] [0m[94m$ ./your_program.sh cl100k_base encode 'hi <|endoftext|>'[0m
+[33m[your_program] [0m[0mValueError: Encountered text corresponding to disallowed special token '<|endoftext|>'.[0m
+[33m[tester::#EZ9] [0m[92m✓ Exited with code 1 and the disallowed special token error[0m
+[33m[tester::#EZ9] [0m[94mTest case 2: <|endoftext|> when only <|fim_prefix|> is allowed[0m
+[33m[tester::#EZ9] [0m[94m$ ./your_program.sh cl100k_base encode 'dog <|fim_prefix|> music <|endoftext|>' '--allowed_special=<|fim_prefix|>'[0m
+[33m[your_program] [0m[0mValueError: Encountered text corresponding to disallowed special token '<|endoftext|>'.[0m
+[33m[tester::#EZ9] [0m[92m✓ Exited with code 1 and the disallowed special token error[0m
+[33m[tester::#EZ9] [0m[94mTest case 3: <|fim_prefix|> when only <|fim_prefix|> is allowed[0m
+[33m[tester::#EZ9] [0m[94m$ ./your_program.sh cl100k_base encode 'window<|fim_prefix|> train' '--allowed_special=<|fim_prefix|>'[0m
+[33m[your_program] [0m[0m5624 100258 5542[0m
+[33m[tester::#EZ9] [0m[92m✓ 5624 100258 5542[0m
+[33m[tester::#EZ9] [0m[94mTest case 4: <|endoftext|> with the check turned off[0m
+[33m[tester::#EZ9] [0m[94m$ ./your_program.sh cl100k_base encode 'dog <|endoftext|>' --disallowed_special=[0m
+[33m[your_program] [0m[0m18964 83739 8862 728 428 91 29[0m
+[33m[tester::#EZ9] [0m[92m✓ 18964 83739 8862 728 428 91 29[0m
+[33m[tester::#EZ9] [0m[92mTest passed.[0m
+
+[33m[tester::#CU2] [0m[94mRunning tests for Stage #CU2 (cu2)[0m
+[33m[tester::#CU2] [0m[94mWriting cl100k_base.tiktoken (the real file, 100256 tokens)[0m
+[33m[tester::#CU2] [0m[94mTest case 1: text ending in <|endoftext|>[0m
+[33m[tester::#CU2] [0m[94m$ ./your_program.sh cl100k_base encode 'hello <|endoftext|>' --allowed_special=all[0m
+[33m[your_program] [0m[0m15339 220 100257[0m
+[33m[tester::#CU2] [0m[92m✓ 15339 220 100257[0m
+[33m[tester::#CU2] [0m[94mTest case 2: <|fim_prefix|> and <|fim_middle|> between words[0m
+[33m[tester::#CU2] [0m[94m$ ./your_program.sh cl100k_base encode 'river  <|fim_prefix|>garden paper<|fim_middle|> pay!' --allowed_special=all[0m
+[33m[your_program] [0m[0m5586 256 100258 70 8506 5684 100259 2343 0[0m
+[33m[tester::#CU2] [0m[92m✓ 5586 256 100258 70 8506 5684 100259 2343 0[0m
+[33m[tester::#CU2] [0m[92mTest passed.[0m
+
+[33m[tester::#OE1] [0m[94mRunning tests for Stage #OE1 (oe1)[0m
+[33m[tester::#OE1] [0m[94mWriting cl100k_base.tiktoken (the real file, 100256 tokens)[0m
+[33m[tester::#OE1] [0m[94mTest case 1: two words[0m
+[33m[tester::#OE1] [0m[94m$ ./your_program.sh cl100k_base encode_ordinary 'hello world'[0m
+[33m[your_program] [0m[0m15339 1917[0m
+[33m[tester::#OE1] [0m[92m✓ 15339 1917[0m
+[33m[tester::#OE1] [0m[94mTest case 2: long numbers and capitalized contractions[0m
+[33m[tester::#OE1] [0m[94m$ ./your_program.sh cl100k_base encode_ordinary $'Cat. SHE\'LL table 7059482902 train? He\'ll'[0m
+[33m[your_program] [0m[0m27899 13 54695 6 4178 2007 220 21469 26979 13754 17 5542 30 1283 3358[0m
+[33m[tester::#OE1] [0m[92m✓ 27899 13 54695 6 4178 2007 220 21469 26979 13754 17 5542 30 1283 3358[0m
+[33m[tester::#OE1] [0m[94mTest case 3: a newline, spaces and a newline at the end[0m
+[33m[tester::#OE1] [0m[94m$ ./your_program.sh cl100k_base encode_ordinary $'today\n  \n'[0m
+[33m[your_program] [0m[0m31213 14211[0m
+[33m[tester::#OE1] [0m[92m✓ 31213 14211[0m
+[33m[tester::#OE1] [0m[94mTest case 4: words separated by mixed newlines and spaces[0m
+[33m[tester::#OE1] [0m[94m$ ./your_program.sh cl100k_base encode_ordinary $'light \n\n market\n  dog\npaper  \ntable\n\n'[0m
+[33m[your_program] [0m[0m4238 4815 3157 198 220 5679 198 19716 2355 2048 271[0m
+[33m[tester::#OE1] [0m[92m✓ 4238 4815 3157 198 220 5679 198 19716 2355 2048 271[0m
+[33m[tester::#OE1] [0m[92mTest passed.[0m
+
+[33m[tester::#YW5] [0m[94mRunning tests for Stage #YW5 (yw5)[0m
+[33m[tester::#YW5] [0m[94mWriting r50k_base.tiktoken (the real file, 50256 tokens)[0m
+[33m[tester::#YW5] [0m[94mTest case 1: two words[0m
+[33m[tester::#YW5] [0m[94m$ ./your_program.sh r50k_base encode_ordinary 'hello world'[0m
+[33m[your_program] [0m[0m31373 995[0m
+[33m[tester::#YW5] [0m[92m✓ 31373 995[0m
+[33m[tester::#YW5] [0m[94mTest case 2: punctuation, contractions and digits[0m
+[33m[tester::#YW5] [0m[94m$ ./your_program.sh r50k_base encode_ordinary $'Window, they\'ve garden 168 market! I\'ve\n\nTable; we\'s garden 69 book? She\'t'[0m
+[33m[your_program] [0m[0m27703 11 484 1053 11376 23378 1910 0 314 1053 198 198 10962 26 356 338 11376 8644 1492 30 1375 470[0m
+[33m[tester::#YW5] [0m[92m✓ 27703 11 484 1053 11376 23378 1910 0 314 1053 198 198 10962 26 356 338 11376 8644 1492 30 1375 470[0m
+[33m[tester::#YW5] [0m[94mTest case 3: runs of spaces before words and at the end[0m
+[33m[tester::#YW5] [0m[94m$ ./your_program.sh r50k_base encode_ordinary 'garden    cat    pay    river  '[0m
+[33m[your_program] [0m[0m70 5872 220 220 220 3797 220 220 220 1414 220 220 220 7850 220 220[0m
+[33m[tester::#YW5] [0m[92m✓ 70 5872 220 220 220 3797 220 220 220 1414 220 220 220 7850 220 220[0m
+[33m[tester::#YW5] [0m[94mTest case 4: letters outside ASCII[0m
+[33m[tester::#YW5] [0m[94m$ ./your_program.sh r50k_base encode_ordinary 'résumé señor jalapeño naïve'[0m
+[33m[your_program] [0m[0m29350 16345 2634 384 12654 273 474 282 1758 31329 41492[0m
+[33m[tester::#YW5] [0m[92m✓ 29350 16345 2634 384 12654 273 474 282 1758 31329 41492[0m
+[33m[tester::#YW5] [0m[92mTest passed.[0m
+
+[33m[tester::#VG4] [0m[94mRunning tests for Stage #VG4 (vg4)[0m
+[33m[tester::#VG4] [0m[94mWriting fjord_base.tiktoken: all 256 single bytes (ranks 0-255, shuffled) and these 4 tokens:[0m
+[33m[tester::#VG4] [0m[94m  Y20= 256  # b"cm"[0m
+[33m[tester::#VG4] [0m[94m  emM= 257  # b"zc"[0m
+[33m[tester::#VG4] [0m[94m  amo= 258  # b"jj"[0m
+[33m[tester::#VG4] [0m[94m  a3Rvbmc= 259  # b"ktong"[0m
+[33m[tester::#VG4] [0m[94mTest case 1: the pair with the lowest rank merges first[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh fjord_base _encode_single_piece zcm[0m
+[33m[your_program] [0m[0m165 256[0m
+[33m[tester::#VG4] [0m[92m✓ 165 256 (b"z" b"cm")[0m
+[33m[tester::#VG4] [0m[94mTest case 2: ties go to the leftmost pair[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh fjord_base _encode_single_piece jjj[0m
+[33m[your_program] [0m[0m258 140[0m
+[33m[tester::#VG4] [0m[92m✓ 258 140 (b"jj" b"j")[0m
+[33m[tester::#VG4] [0m[94mTest case 3: a piece that is itself a token[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh fjord_base _encode_single_piece ktong[0m
+[33m[your_program] [0m[0m259[0m
+[33m[tester::#VG4] [0m[92m✓ 259 (b"ktong")[0m
+[33m[tester::#VG4] [0m[94mTest case 4: words against a trained vocabulary[0m
+[33m[tester::#VG4] [0m[94mTraining a vocabulary on: tiger light river river light table light table river light light light tiger river tiger river light light river tiger river table comet river comet comet comet tiger tiger light[0m
+[33m[tester::#VG4] [0m[94mWriting amber_mini_trained.tiktoken: all 256 single bytes (ranks 0-255, shuffled) and these 18 tokens:[0m
+[33m[tester::#VG4] [0m[94m  aWc= 256  # b"ig"[0m
+[33m[tester::#VG4] [0m[94m  ZXI= 257  # b"er"[0m
+[33m[tester::#VG4] [0m[94m  aHQ= 258  # b"ht"[0m
+[33m[tester::#VG4] [0m[94m  aWdodA== 259  # b"ight"[0m
+[33m[tester::#VG4] [0m[94m  bGlnaHQ= 260  # b"light"[0m
+[33m[tester::#VG4] [0m[94m  aXY= 261  # b"iv"[0m
+[33m[tester::#VG4] [0m[94m  aXZlcg== 262  # b"iver"[0m
+[33m[tester::#VG4] [0m[94m  cml2ZXI= 263  # b"river"[0m
+[33m[tester::#VG4] [0m[94m  aWdlcg== 264  # b"iger"[0m
+[33m[tester::#VG4] [0m[94m  dGlnZXI= 265  # b"tiger"[0m
+[33m[tester::#VG4] [0m[94m  Y28= 266  # b"co"[0m
+[33m[tester::#VG4] [0m[94m  Y29t 267  # b"com"[0m
+[33m[tester::#VG4] [0m[94m  Y29tZQ== 268  # b"come"[0m
+[33m[tester::#VG4] [0m[94m  Y29tZXQ= 269  # b"comet"[0m
+[33m[tester::#VG4] [0m[94m  YWI= 270  # b"ab"[0m
+[33m[tester::#VG4] [0m[94m  YWJs 271  # b"abl"[0m
+[33m[tester::#VG4] [0m[94m  YWJsZQ== 272  # b"able"[0m
+[33m[tester::#VG4] [0m[94m  dGFibGU= 273  # b"table"[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh amber_mini_trained _encode_single_piece riverriver[0m
+[33m[your_program] [0m[0m263 263[0m
+[33m[tester::#VG4] [0m[92m✓ 263 263 (b"river" b"river")[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh amber_mini_trained _encode_single_piece riverdf[0m
+[33m[your_program] [0m[0m263 125 97[0m
+[33m[tester::#VG4] [0m[92m✓ 263 125 97 (b"river" b"d" b"f")[0m
+[33m[tester::#VG4] [0m[94m$ ./your_program.sh amber_mini_trained _encode_single_piece ririri[0m
+[33m[your_program] [0m[0m211 96 211 96 211 96[0m
+[33m[tester::#VG4] [0m[92m✓ 211 96 211 96 211 96 (b"r" b"i" b"r" b"i" b"r" b"i")[0m
+[33m[tester::#VG4] [0m[92mTest passed.[0m
+
+[33m[tester::#NX5] [0m[94mRunning tests for Stage #NX5 (nx5)[0m
+[33m[tester::#NX5] [0m[94mWriting dune_mini.tiktoken (5 lines):[0m
+[33m[tester::#NX5] [0m[94m  IGJ5dGU= 0      # b" byte"[0m
+[33m[tester::#NX5] [0m[94m  dGlnZXI= 2      # b"tiger"[0m
+[33m[tester::#NX5] [0m[94m  IG5pZ2h0 6      # b" night"[0m
+[33m[tester::#NX5] [0m[94m  ZGVsdGE= 7      # b"delta"[0m
+[33m[tester::#NX5] [0m[94m  bGVtb24= 12     # b"lemon"[0m
+[33m[tester::#NX5] [0m[94mTest case 1: a word token[0m
+[33m[tester::#NX5] [0m[94m$ ./your_program.sh dune_mini encode_single_token tiger[0m
+[33m[your_program] [0m[0m2[0m
+[33m[tester::#NX5] [0m[92m✓ "tiger" is token 2[0m
+[33m[tester::#NX5] [0m[94mTest case 2: a token with a leading space[0m
+[33m[tester::#NX5] [0m[94m$ ./your_program.sh dune_mini encode_single_token ' night'[0m
+[33m[your_program] [0m[0m6[0m
+[33m[tester::#NX5] [0m[92m✓ " night" is token 6[0m
+[33m[tester::#NX5] [0m[94mTest case 3: text that is two tokens joined together[0m
+[33m[tester::#NX5] [0m[94m$ ./your_program.sh dune_mini encode_single_token lemondelta[0m
+[33m[your_program] [0m[0mKeyError: "lemondelta"[0m
+[33m[tester::#NX5] [0m[92m✓ Exited with code 1 and an error[0m
+[33m[tester::#NX5] [0m[92mTest passed.[0m
+
+[33m[tester::#NT6] [0m[94mRunning tests for Stage #NT6 (nt6)[0m
+[33m[tester::#NT6] [0m[94mWriting heron_base.tiktoken (12 lines):[0m
+[33m[tester::#NT6] [0m[94m  ww== 0          # b"\xc3"[0m
+[33m[tester::#NT6] [0m[94m  IGdsYXNz 1      # b" glass"[0m
+[33m[tester::#NT6] [0m[94m  5p0= 2          # b"\xe6\x9d"[0m
+[33m[tester::#NT6] [0m[94m  IHJpdmVy 3      # b" river"[0m
+[33m[tester::#NT6] [0m[94m  8J8= 4          # b"\xf0\x9f"[0m
+[33m[tester::#NT6] [0m[94m  sQ== 5          # b"\xb1"[0m
+[33m[tester::#NT6] [0m[94m  dGFibGU= 6      # b"table"[0m
+[33m[tester::#NT6] [0m[94m  IHBhcGVy 7      # b" paper"[0m
+[33m[tester::#NT6] [0m[94m  pw== 8          # b"\xa7"[0m
+[33m[tester::#NT6] [0m[94m  dG9rZW4= 9      # b"token"[0m
+[33m[tester::#NT6] [0m[94m  mIA= 10         # b"\x98\x80"[0m
+[33m[tester::#NT6] [0m[94m  aG91c2U= 11     # b"house"[0m
+[33m[tester::#NT6] [0m[94mTest case 1: text that ends partway through a 3-byte character[0m
+[33m[tester::#NT6] [0m[94m$ ./your_program.sh heron_base decode 11 3 2[0m
+[33m[your_program] [0m[0mhouse river�[0m
+[33m[tester::#NT6] [0m[92m✓ Decoded to "house river�"[0m
+[33m[tester::#NT6] [0m[94mTest case 2: a stray continuation byte between two words[0m
+[33m[tester::#NT6] [0m[94m$ ./your_program.sh heron_base decode 6 8 1[0m
+[33m[your_program] [0m[0mtable� glass[0m
+[33m[tester::#NT6] [0m[92m✓ Decoded to "table� glass"[0m
+[33m[tester::#NT6] [0m[94mTest case 3: two incomplete sequences in a row[0m
+[33m[tester::#NT6] [0m[94m$ ./your_program.sh heron_base decode 9 2 4 7[0m
+[33m[your_program] [0m[0mtoken�� paper[0m
+[33m[tester::#NT6] [0m[92m✓ Decoded to "token�� paper"[0m
+[33m[tester::#NT6] [0m[94mTest case 4: a random mix of whole and cut characters[0m
+[33m[tester::#NT6] [0m[94m$ ./your_program.sh heron_base decode 2 11 2 8 3 10[0m
+[33m[your_program] [0m[0m�house杧 river��[0m
+[33m[tester::#NT6] [0m[92m✓ Decoded to "�house杧 river��"[0m
+[33m[tester::#NT6] [0m[92mTest passed.[0m
+
+[33m[tester::#MF7] [0m[94mRunning tests for Stage #MF7 (mf7)[0m
+[33m[tester::#MF7] [0m[94mWriting heron_small.tiktoken (10 lines):[0m
+[33m[tester::#MF7] [0m[94m  Z2xhc3M= 1      # b"glass"[0m
+[33m[tester::#MF7] [0m[94m  IG5pZ2h0 4      # b" night"[0m
+[33m[tester::#MF7] [0m[94m  lg== 5          # b"\x96"[0m
+[33m[tester::#MF7] [0m[94m  IHBhaXI= 6      # b" pair"[0m
+[33m[tester::#MF7] [0m[94m  bGlnaHQ= 7      # b"light"[0m
+[33m[tester::#MF7] [0m[94m  sQ== 12         # b"\xb1"[0m
+[33m[tester::#MF7] [0m[94m  ww== 14         # b"\xc3"[0m
+[33m[tester::#MF7] [0m[94m  bXVzaWM= 18     # b"music"[0m
+[33m[tester::#MF7] [0m[94m  IHBhcGVy 22     # b" paper"[0m
+[33m[tester::#MF7] [0m[94m  5Lg= 27         # b"\xe4\xb8"[0m
+[33m[tester::#MF7] [0m[94mTest case 1: ASCII words[0m
+[33m[tester::#MF7] [0m[94m$ ./your_program.sh heron_small decode 1 4 6[0m
+[33m[your_program] [0m[0mglass night pair[0m
+[33m[tester::#MF7] [0m[92m✓ Decoded to "glass night pair"[0m
+[33m[tester::#MF7] [0m[94mTest case 2: characters split across two tokens[0m
+[33m[tester::#MF7] [0m[94m$ ./your_program.sh heron_small decode 7 14 12 22 27 5[0m
+[33m[your_program] [0m[0mlightñ paper世[0m
+[33m[tester::#MF7] [0m[92m✓ Decoded to "lightñ paper世"[0m
+[33m[tester::#MF7] [0m[92mTest passed.[0m
+
+[33m[tester::#ZE2] [0m[94mRunning tests for Stage #ZE2 (ze2)[0m
+[33m[tester::#ZE2] [0m[94mWriting basil_small.tiktoken (7 lines):[0m
+[33m[tester::#ZE2] [0m[94m  rA== 4          # b"\xac"[0m
+[33m[tester::#ZE2] [0m[94m  4oI= 5          # b"\xe2\x82"[0m
+[33m[tester::#ZE2] [0m[94m  IGdyZWVu 7      # b" green"[0m
+[33m[tester::#ZE2] [0m[94m  IHBpZWNl 8      # b" piece"[0m
+[33m[tester::#ZE2] [0m[94m  Y29tZXQ= 9      # b"comet"[0m
+[33m[tester::#ZE2] [0m[94m  bWFwbGU= 10     # b"maple"[0m
+[33m[tester::#ZE2] [0m[94m  cGlsb3Q= 15     # b"pilot"[0m
+[33m[tester::#ZE2] [0m[94mTest case 1: a word token[0m
+[33m[tester::#ZE2] [0m[94m$ ./your_program.sh basil_small decode_single_token_bytes 9[0m
+[33m[your_program] [0m[0mcomet[0m
+[33m[tester::#ZE2] [0m[92m✓ Token 9 is b"comet"[0m
+[33m[tester::#ZE2] [0m[94mTest case 2: a token with a leading space[0m
+[33m[tester::#ZE2] [0m[94m$ ./your_program.sh basil_small decode_single_token_bytes 8[0m
+[33m[your_program] [0m[0m piece[0m
+[33m[tester::#ZE2] [0m[92m✓ Token 8 is b" piece"[0m
+[33m[tester::#ZE2] [0m[94mTest case 3: a token that isn't valid UTF-8 on its own[0m
+[33m[tester::#ZE2] [0m[94m$ ./your_program.sh basil_small decode_single_token_bytes 5[0m
+[33m[your_program] [0m[0m�[0m
+[33m[tester::#ZE2] [0m[92m✓ Token 5 is b"\xe2\x82"[0m
+[33m[tester::#ZE2] [0m[92mTest passed.[0m
+
+[33m[tester::#RI8] [0m[94mRunning tests for Stage #RI8 (ri8)[0m
+[33m[tester::#RI8] [0m[94mTest case 1: ranks 0 to N-1[0m
+[33m[tester::#RI8] [0m[94mWriting dune_mini.tiktoken (5 lines):[0m
+[33m[tester::#RI8] [0m[94m  Y2xvdWQ= 0      # b"cloud"[0m
+[33m[tester::#RI8] [0m[94m  bmlnaHQ= 1      # b"night"[0m
+[33m[tester::#RI8] [0m[94m  cGFpcg== 2      # b"pair"[0m
+[33m[tester::#RI8] [0m[94m  bWVyZ2U= 3      # b"merge"[0m
+[33m[tester::#RI8] [0m[94m  dm9jYWI= 4      # b"vocab"[0m
+[33m[tester::#RI8] [0m[94m$ ./your_program.sh dune_mini n_vocab[0m
+[33m[your_program] [0m[0m5[0m
+[33m[tester::#RI8] [0m[92m✓ n_vocab is 5[0m
+[33m[tester::#RI8] [0m[94mTest case 2: ranks that skip numbers[0m
+[33m[tester::#RI8] [0m[94mWriting grove_test.tiktoken (6 lines):[0m
+[33m[tester::#RI8] [0m[94m  Y29tZXQ= 4      # b"comet"[0m
+[33m[tester::#RI8] [0m[94m  Ynl0ZQ== 5      # b"byte"[0m
+[33m[tester::#RI8] [0m[94m  c3Rvcm0= 6      # b"storm"[0m
+[33m[tester::#RI8] [0m[94m  bGlnaHQ= 8      # b"light"[0m
+[33m[tester::#RI8] [0m[94m  c3RvbmU= 9      # b"stone"[0m
+[33m[tester::#RI8] [0m[94m  aG9uZXk= 12     # b"honey"[0m
+[33m[tester::#RI8] [0m[94m$ ./your_program.sh grove_test n_vocab[0m
+[33m[your_program] [0m[0m13[0m
+[33m[tester::#RI8] [0m[92m✓ n_vocab is 13[0m
+[33m[tester::#RI8] [0m[94mTest case 3: highest rank not on the last line[0m
+[33m[tester::#RI8] [0m[94mWriting dune_base.tiktoken (6 lines):[0m
+[33m[tester::#RI8] [0m[94m  Z3JlZW4= 5      # b"green"[0m
+[33m[tester::#RI8] [0m[94m  bWVyZ2U= 8      # b"merge"[0m
+[33m[tester::#RI8] [0m[94m  Y2xvdWQ= 9      # b"cloud"[0m
+[33m[tester::#RI8] [0m[94m  dGFibGU= 7      # b"table"[0m
+[33m[tester::#RI8] [0m[94m  bW9kZWw= 0      # b"model"[0m
+[33m[tester::#RI8] [0m[94m  bXVzaWM= 6      # b"music"[0m
+[33m[tester::#RI8] [0m[94m$ ./your_program.sh dune_base n_vocab[0m
+[33m[your_program] [0m[0m10[0m
+[33m[tester::#RI8] [0m[92m✓ n_vocab is 10[0m
+[33m[tester::#RI8] [0m[92mTest passed.[0m

@@ -1,0 +1,22 @@
+Debug = true
+
+[33m[tester::#NX5] [0m[94mRunning tests for Stage #NX5 (nx5)[0m
+[33m[tester::#NX5] [0m[94mWriting amber_test.tiktoken (5 lines):[0m
+[33m[tester::#NX5] [0m[94m  IHRleHQ= 0      # b" text"[0m
+[33m[tester::#NX5] [0m[94m  IGdyZWVu 1      # b" green"[0m
+[33m[tester::#NX5] [0m[94m  bW9kZWw= 4      # b"model"[0m
+[33m[tester::#NX5] [0m[94m  dGlnZXI= 8      # b"tiger"[0m
+[33m[tester::#NX5] [0m[94m  dm9jYWI= 9      # b"vocab"[0m
+[33m[tester::#NX5] [0m[94mTest case 1: a word token[0m
+[33m[tester::#NX5] [0m[94m$ ./your_program.sh amber_test encode_single_token vocab[0m
+[33m[your_program] [0m[0m9[0m
+[33m[tester::#NX5] [0m[92m✓ "vocab" is token 9[0m
+[33m[tester::#NX5] [0m[94mTest case 2: a token with a leading space[0m
+[33m[tester::#NX5] [0m[94m$ ./your_program.sh amber_test encode_single_token ' text'[0m
+[33m[your_program] [0m[0m0[0m
+[33m[tester::#NX5] [0m[92m✓ " text" is token 0[0m
+[33m[tester::#NX5] [0m[94mTest case 3: text that is two tokens joined together[0m
+[33m[tester::#NX5] [0m[94m$ ./your_program.sh amber_test encode_single_token tigermodel[0m
+[33m[your_program] [0m[0mKeyError: "tigermodel"[0m
+[33m[tester::#NX5] [0m[92m✓ Exited with code 1 and an error[0m
+[33m[tester::#NX5] [0m[92mTest passed.[0m

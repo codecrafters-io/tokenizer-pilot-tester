@@ -1,2 +1,3 @@
 # tokenizer-pilot-tester
-Stagecraft pilot test repo, not a real challenge. Safe to delete.
+
+This is a program that validates your progress on the "Build your own Tokenizer" challenge.

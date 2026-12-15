@@ -1,0 +1,24 @@
+Debug = true
+
+[33m[tester::#ZE2] [0m[94mRunning tests for Stage #ZE2 (ze2)[0m
+[33m[tester::#ZE2] [0m[94mWriting amber_test.tiktoken (7 lines):[0m
+[33m[tester::#ZE2] [0m[94m  dGlnZXI= 0      # b"tiger"[0m
+[33m[tester::#ZE2] [0m[94m  dm9jYWI= 2      # b"vocab"[0m
+[33m[tester::#ZE2] [0m[94m  IGdyZWVu 7      # b" green"[0m
+[33m[tester::#ZE2] [0m[94m  IHRleHQ= 8      # b" text"[0m
+[33m[tester::#ZE2] [0m[94m  5p0= 9          # b"\xe6\x9d"[0m
+[33m[tester::#ZE2] [0m[94m  bW9kZWw= 13     # b"model"[0m
+[33m[tester::#ZE2] [0m[94m  sQ== 15         # b"\xb1"[0m
+[33m[tester::#ZE2] [0m[94mTest case 1: a word token[0m
+[33m[tester::#ZE2] [0m[94m$ ./your_program.sh amber_test decode_single_token_bytes 2[0m
+[33m[your_program] [0m[0mvocab[0m
+[33m[tester::#ZE2] [0m[92m✓ Token 2 is b"vocab"[0m
+[33m[tester::#ZE2] [0m[94mTest case 2: a token with a leading space[0m
+[33m[tester::#ZE2] [0m[94m$ ./your_program.sh amber_test decode_single_token_bytes 7[0m
+[33m[your_program] [0m[0m green[0m
+[33m[tester::#ZE2] [0m[92m✓ Token 7 is b" green"[0m
+[33m[tester::#ZE2] [0m[94mTest case 3: a token that isn't valid UTF-8 on its own[0m
+[33m[tester::#ZE2] [0m[94m$ ./your_program.sh amber_test decode_single_token_bytes 9[0m
+[33m[your_program] [0m[0m�[0m
+[33m[tester::#ZE2] [0m[92m✓ Token 9 is b"\xe6\x9d"[0m
+[33m[tester::#ZE2] [0m[92mTest passed.[0m
