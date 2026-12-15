@@ -216,7 +216,7 @@ Debug = true
 [33m[tester::#ZE2] [0m[92m✓ Token 8 is b" piece"[0m
 [33m[tester::#ZE2] [0m[94mTest case 3: a token that isn't valid UTF-8 on its own[0m
 [33m[tester::#ZE2] [0m[94m$ ./your_program.sh basil_small decode_single_token_bytes 5[0m
-[33m[your_program] [0m[0m�[0m
+[33m[your_program] [0m[0m�[0m
 [33m[tester::#ZE2] [0m[92m✓ Token 5 is b"\xe2\x82"[0m
 [33m[tester::#ZE2] [0m[92mTest passed.[0m
 
