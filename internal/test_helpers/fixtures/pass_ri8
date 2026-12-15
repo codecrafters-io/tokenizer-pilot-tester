@@ -1,0 +1,36 @@
+Debug = true
+
+[33m[tester::#RI8] [0m[94mRunning tests for Stage #RI8 (ri8)[0m
+[33m[tester::#RI8] [0m[94mTest case 1: ranks 0 to N-1[0m
+[33m[tester::#RI8] [0m[94mWriting amber_test.tiktoken (5 lines):[0m
+[33m[tester::#RI8] [0m[94m  dGV4dA== 0      # b"text"[0m
+[33m[tester::#RI8] [0m[94m  Z3JlZW4= 1      # b"green"[0m
+[33m[tester::#RI8] [0m[94m  bW9kZWw= 2      # b"model"[0m
+[33m[tester::#RI8] [0m[94m  dGlnZXI= 3      # b"tiger"[0m
+[33m[tester::#RI8] [0m[94m  dm9jYWI= 4      # b"vocab"[0m
+[33m[tester::#RI8] [0m[94m$ ./your_program.sh amber_test n_vocab[0m
+[33m[your_program] [0m[0m5[0m
+[33m[tester::#RI8] [0m[92m✓ n_vocab is 5[0m
+[33m[tester::#RI8] [0m[94mTest case 2: ranks that skip numbers[0m
+[33m[tester::#RI8] [0m[94mWriting lotus_base.tiktoken (6 lines):[0m
+[33m[tester::#RI8] [0m[94m  cmFuaw== 4      # b"rank"[0m
+[33m[tester::#RI8] [0m[94m  Z3JlZW4= 5      # b"green"[0m
+[33m[tester::#RI8] [0m[94m  Y2xvdWQ= 6      # b"cloud"[0m
+[33m[tester::#RI8] [0m[94m  c3Rvcm0= 7      # b"storm"[0m
+[33m[tester::#RI8] [0m[94m  bXVzaWM= 8      # b"music"[0m
+[33m[tester::#RI8] [0m[94m  aG9uZXk= 9      # b"honey"[0m
+[33m[tester::#RI8] [0m[94m$ ./your_program.sh lotus_base n_vocab[0m
+[33m[your_program] [0m[0m10[0m
+[33m[tester::#RI8] [0m[92m✓ n_vocab is 10[0m
+[33m[tester::#RI8] [0m[94mTest case 3: highest rank not on the last line[0m
+[33m[tester::#RI8] [0m[94mWriting lotus_test.tiktoken (6 lines):[0m
+[33m[tester::#RI8] [0m[94m  cGllY2U= 0      # b"piece"[0m
+[33m[tester::#RI8] [0m[94m  Z3JlZW4= 8      # b"green"[0m
+[33m[tester::#RI8] [0m[94m  bGVtb24= 7      # b"lemon"[0m
+[33m[tester::#RI8] [0m[94m  Ynl0ZQ== 1      # b"byte"[0m
+[33m[tester::#RI8] [0m[94m  cGlsb3Q= 3      # b"pilot"[0m
+[33m[tester::#RI8] [0m[94m  c3RvbmU= 4      # b"stone"[0m
+[33m[tester::#RI8] [0m[94m$ ./your_program.sh lotus_test n_vocab[0m
+[33m[your_program] [0m[0m9[0m
+[33m[tester::#RI8] [0m[92m✓ n_vocab is 9[0m
+[33m[tester::#RI8] [0m[92mTest passed.[0m

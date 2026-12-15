@@ -1,0 +1,21 @@
+Debug = true
+
+[33m[tester::#EZ9] [0m[94mRunning tests for Stage #EZ9 (ez9)[0m
+[33m[tester::#EZ9] [0m[94mWriting cl100k_base.tiktoken (the real file, 100256 tokens)[0m
+[33m[tester::#EZ9] [0m[94mTest case 1: <|endoftext|> with no flags[0m
+[33m[tester::#EZ9] [0m[94m$ ./your_program.sh cl100k_base encode 'hi <|endoftext|>'[0m
+[33m[your_program] [0m[0mValueError: Encountered text corresponding to disallowed special token '<|endoftext|>'.[0m
+[33m[tester::#EZ9] [0m[92m✓ Exited with code 1 and the disallowed special token error[0m
+[33m[tester::#EZ9] [0m[94mTest case 2: <|endoftext|> when only <|fim_prefix|> is allowed[0m
+[33m[tester::#EZ9] [0m[94m$ ./your_program.sh cl100k_base encode 'dog <|fim_prefix|> music <|endoftext|>' '--allowed_special=<|fim_prefix|>'[0m
+[33m[your_program] [0m[0mValueError: Encountered text corresponding to disallowed special token '<|endoftext|>'.[0m
+[33m[tester::#EZ9] [0m[92m✓ Exited with code 1 and the disallowed special token error[0m
+[33m[tester::#EZ9] [0m[94mTest case 3: <|fim_prefix|> when only <|fim_prefix|> is allowed[0m
+[33m[tester::#EZ9] [0m[94m$ ./your_program.sh cl100k_base encode 'window<|fim_prefix|> train' '--allowed_special=<|fim_prefix|>'[0m
+[33m[your_program] [0m[0m5624 100258 5542[0m
+[33m[tester::#EZ9] [0m[92m✓ 5624 100258 5542[0m
+[33m[tester::#EZ9] [0m[94mTest case 4: <|endoftext|> with the check turned off[0m
+[33m[tester::#EZ9] [0m[94m$ ./your_program.sh cl100k_base encode 'dog <|endoftext|>' --disallowed_special=[0m
+[33m[your_program] [0m[0m18964 83739 8862 728 428 91 29[0m
+[33m[tester::#EZ9] [0m[92m✓ 18964 83739 8862 728 428 91 29[0m
+[33m[tester::#EZ9] [0m[92mTest passed.[0m

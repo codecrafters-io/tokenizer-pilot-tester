@@ -1,0 +1,13 @@
+Debug = true
+
+[33m[tester::#CU2] [0m[94mRunning tests for Stage #CU2 (cu2)[0m
+[33m[tester::#CU2] [0m[94mWriting cl100k_base.tiktoken (the real file, 100256 tokens)[0m
+[33m[tester::#CU2] [0m[94mTest case 1: text ending in <|endoftext|>[0m
+[33m[tester::#CU2] [0m[94m$ ./your_program.sh cl100k_base encode 'hello <|endoftext|>' --allowed_special=all[0m
+[33m[your_program] [0m[0m15339 220 100257[0m
+[33m[tester::#CU2] [0m[92m✓ 15339 220 100257[0m
+[33m[tester::#CU2] [0m[94mTest case 2: <|fim_prefix|> and <|fim_middle|> between words[0m
+[33m[tester::#CU2] [0m[94m$ ./your_program.sh cl100k_base encode 'dog  <|fim_prefix|>music window<|fim_middle|> train!' --allowed_special=all[0m
+[33m[your_program] [0m[0m18964 256 100258 32261 3321 100259 5542 0[0m
+[33m[tester::#CU2] [0m[92m✓ 18964 256 100258 32261 3321 100259 5542 0[0m
+[33m[tester::#CU2] [0m[92mTest passed.[0m

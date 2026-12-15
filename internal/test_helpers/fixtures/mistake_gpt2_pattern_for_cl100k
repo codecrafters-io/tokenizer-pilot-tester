@@ -1,0 +1,14 @@
+Debug = true
+
+[33m[tester::#OE1] [0m[94mRunning tests for Stage #OE1 (oe1)[0m
+[33m[tester::#OE1] [0m[94mWriting cl100k_base.tiktoken (the real file, 100256 tokens)[0m
+[33m[tester::#OE1] [0m[94mTest case 1: two words[0m
+[33m[tester::#OE1] [0m[94m$ ./your_program.sh cl100k_base encode_ordinary 'hello world'[0m
+[33m[your_program] [0m[0m15339 1917[0m
+[33m[tester::#OE1] [0m[92m✓ 15339 1917[0m
+[33m[tester::#OE1] [0m[94mTest case 2: long numbers and capitalized contractions[0m
+[33m[tester::#OE1] [0m[94m$ ./your_program.sh cl100k_base encode_ordinary $'Pay: SHE\'VE garden 7642603258 river? She\'ve'[0m
+[33m[your_program] [0m[0m21243 25 54695 6 4592 13863 220 24402 11387 843 2970 15140 30 3005 3077[0m
+[33m[tester::#OE1] [0m[91mExpected ids "21243 25 54695 6 4592 13863 220 24402 11387 15257 23 15140 30 3005 3077", got "21243 25 54695 6 4592 13863 220 24402 11387 843 2970 15140 30 3005 3077".[0m
+[33m[tester::#OE1] [0m[91mFirst difference at position 10: expected 15257 (b"325"), got 843 (b"32")[0m
+[33m[tester::#OE1] [0m[91mTest failed[0m
